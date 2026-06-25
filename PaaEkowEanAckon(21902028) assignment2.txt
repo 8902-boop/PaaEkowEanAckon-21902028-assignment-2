@@ -1,0 +1,241 @@
+MariaDB [(none)]> use ProjectsPractice;
+Database changed
+MariaDB [ProjectsPractice]> create table department(deptNo int primary key, deptName varchar(50) not null, mgrEmpNo int);
+Query OK, 0 rows affected (0.018 sec)
+
+MariaDB [ProjectsPractice]>  create table Employee(empNo varchar(5) primary key, fName varchar(30) not null,lname varchar(30) not null, address varchar(100), DOB DATE, sex char(1), position varchar(30), deptNo int, check(sex In('M','F')), check(position IN('Manager','Team Leader', 'Analyst','Software Developer')), foreign key(deptNo) references Department(deptNo));
+Query OK, 0 rows affected (0.030 sec)
+
+MariaDB [ProjectsPractice]> alter table Department add foreign key(mgrEmpNo) references Employee(empNo);
+ERROR 1005 (HY000): Can't create table `projectspractice`.`department` (errno: 150 "Foreign key constraint is incorrectly formed")
+MariaDB [ProjectsPractice]> alter table department add foreign key(mgrEmpNo) references Employee(empNo);
+ERROR 1005 (HY000): Can't create table `projectspractice`.`department` (errno: 150 "Foreign key constraint is incorrectly formed")
+MariaDB [ProjectsPractice]> drop database ProjectsPractice;
+Query OK, 2 rows affected (0.036 sec)
+
+MariaDB [(none)]> create database ProjectsPractice;
+Query OK, 1 row affected (0.011 sec)
+
+MariaDB [(none)]> use ProjectsPractice;
+Database changed
+MariaDB [ProjectsPractice]> create table department(deptNo varchar(5) primary key, deptName varchar(50) not null, mgrEmpNo varchar(5));
+Query OK, 0 rows affected (0.019 sec)
+
+MariaDB [ProjectsPractice]> create tablel employee(empNo varchar(5) primary key, fName Varchar(30) not null, lName varchar(30) not null, address varchar(100), DOB DATE, sex char(1), position varchar(30), deptNo varchar(5), check(sex IN('M','F')), check (position IN ('Manager', 'Team Leader', 'Analyst','Software Developer')), foreign key (deptNo) references department(deptNo));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'tablel employee(empNo varchar(5) primary key, fName Varchar(30) not null, lNa...' at line 1
+MariaDB [ProjectsPractice]> create table employee(empNo varchar(5) primary key, fName Varchar(30) not null, lName varchar(30) not null, address varchar(100), DOB DATE, sex char(1), position varchar(30), deptNo varchar(5), check(sex IN('M','F')), check (position IN ('Manager', 'Team Leader', 'Analyst','Software Developer')), foreign key (deptNo) references department(deptNo));
+Query OK, 0 rows affected (0.023 sec)
+
+MariaDB [ProjectsPractice]> alter table department add foreign key(mgrEmpNo) references Employee(empNo);
+Query OK, 0 rows affected (0.047 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [ProjectsPractice]> create table project(projNo varchar(5) primary key, projName varchar(50) not null, deptNo varchar(5), foreign key(deptNo) references department(deptNo));
+Query OK, 0 rows affected (0.020 sec)
+
+MariaDB [ProjectsPractice]> create table WorksOn (empNo varchar(5), projNo varchar(5), dateWorked DATE, hoursWorked int, primary key(empNo, projNo, dateWorked), foreign key(empNo) references employee(empNo), foreign key(projNo) references Project(projNo), check(hoursWorked between 0 AND 40));
+Query OK, 0 rows affected (0.022 sec)
+
+MariaDB [ProjectsPractice]> insert into department(deptNo, deptName, mgrEmpNo) values ('D1', 'Software Engineering', NULL), ('D2', 'Data Analytics', NULL), ('D3', 'Cybersecurity', NULL), ('D4', 'Artificial Intelligence', NULL), ('D5', 'Cloud Computing', NULL), ('D6', 'Business Systems', NULL), ('D7', 'Research and Development', NULL), ('D8', 'Network Systems', NULL), ('D9', 'Quality Assurance', NULL), ('D10', 'Technical Support', NULL);
+Query OK, 10 rows affected (0.008 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+MariaDB [ProjectsPractice]> insert into employee(empNo, fName, lName, address, DOB, sex, position, deptNo) values ('E1', 'Ama', 'Mensah', 'Accra', '1990-04-12', 'F', 'Manager', 'D1'), ('E2', 'Kojo', 'Asare', 'Kumasi', '1988-07-20', 'M', 'Manager', 'D2'), ('E3', 'Esi', 'Boateng', 'Tema', '1995-01-15', 'F', 'Manager', 'D3'), ('E4', 'Yaw', 'Owusu', 'Cape Coast', '1992-11-03', 'M', 'Team Leader', 'D4'), ('E5', 'Akosua', 'Addo', 'Accra', '1996-09-25', 'F', 'Analyst', 'D5'), ('E6', 'Kwame', 'Appiah', 'Tamale', '1991-02-18', 'M', 'Software Developer', 'D6'), ('E7', 'Nana', 'Darko', 'Takoradi', '1994-06-30', 'M', 'Team Leader', 'D7'), ('E8', 'Abena', 'Osei', 'Ho', '1997-12-10', 'F', 'Software Developer', 'D8'), ('E9', 'Kofi', 'Annan', 'Sunyani', '1989-03-08', 'M', 'Analyst', 'D9'), ('E10', 'Efua', 'Sarpong', 'Koforidua', '1993-05-22', 'F', 'Manager', 'D10');
+Query OK, 10 rows affected (0.005 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+MariaDB [ProjectsPractice]> UPDATE Department SET mgrEmpNo = 'E1' WHERE deptNo = 'D1';
+Query OK, 1 row affected (0.014 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [ProjectsPractice]> UPDATE Department SET mgrEmpNo = 'E2' WHERE deptNo = 'D2';
+Query OK, 1 row affected (0.004 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [ProjectsPractice]> UPDATE Department SET mgrEmpNo = 'E3' WHERE deptNo = 'D3';
+Query OK, 1 row affected (0.004 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [ProjectsPractice]> UPDATE Department SET mgrEmpNo = 'E10' WHERE deptNo = 'D4';
+Query OK, 1 row affected (0.013 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [ProjectsPractice]> UPDATE Department SET mgrEmpNo = 'E1' WHERE deptNo = 'D5';
+Query OK, 1 row affected (0.013 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [ProjectsPractice]> UPDATE Department SET mgrEmpNo = 'E2' WHERE deptNo = 'D6';
+Query OK, 1 row affected (0.012 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [ProjectsPractice]> UPDATE Department SET mgrEmpNo = 'E3' WHERE deptNo = 'D7';
+Query OK, 1 row affected (0.002 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [ProjectsPractice]> UPDATE Department SET mgrEmpNo = 'E10' WHERE deptNo = 'D8';
+Query OK, 1 row affected (0.004 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [ProjectsPractice]> UPDATE Department SET mgrEmpNo = 'E1' WHERE deptNo = 'D9';
+Query OK, 1 row affected (0.003 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [ProjectsPractice]> UPDATE Department SET mgrEmpNo = 'E2' WHERE deptNo = 'D10';
+Query OK, 1 row affected (0.003 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [ProjectsPractice]> insert into project(projNo, projName, deptNo) values ('P1', 'Student Portal System', 'D1'), ('P2', 'Sales Data Dashboard', 'D2'), ('P3', 'Firewall Upgrade', 'D3'), ('P4', 'AI Chatbot', 'D4'), ('P5', 'Cloud Migration', 'D5'), ('P6', 'Inventory Management System', 'D6'), ('P7', 'Research Database', 'D7'),('P8', 'Network Monitoring Tool', 'D8'), ('P9', 'Testing Automation Suite', 'D9'), ('P10', 'Helpdesk Ticketing System', 'D10');
+Query OK, 10 rows affected (0.005 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+MariaDB [ProjectsPractice]> insert into WorksOn(empNo, projNo, dateWorked, hoursWorked) values ('E1', 'P1', '2026-06-01', 8), ('E2', 'P2', '2026-06-01', 6), ('E3', 'P3', '2026-06-02', 7), ('E4', 'P4', '2026-06-02', 5), ('E5', 'P5', '2026-06-03', 8), ('E6', 'P6', '2026-06-03', 4), ('E7', 'P7', '2026-06-04', 6), ('E8', 'P8', '2026-06-04', 7), ('E9', 'P9', '2026-06-05', 5), ('E10', 'P10', '2026-06-05', 8);
+Query OK, 10 rows affected (0.016 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+MariaDB [ProjectsPractice]> select * from department;
++--------+--------------------------+----------+
+| deptNo | deptName                 | mgrEmpNo |
++--------+--------------------------+----------+
+| D1     | Software Engineering     | E1       |
+| D10    | Technical Support        | E2       |
+| D2     | Data Analytics           | E2       |
+| D3     | Cybersecurity            | E3       |
+| D4     | Artificial Intelligence  | E10      |
+| D5     | Cloud Computing          | E1       |
+| D6     | Business Systems         | E2       |
+| D7     | Research and Development | E3       |
+| D8     | Network Systems          | E10      |
+| D9     | Quality Assurance        | E1       |
++--------+--------------------------+----------+
+10 rows in set (0.006 sec)
+
+MariaDB [ProjectsPractice]> select * from employee;
++-------+--------+---------+------------+------------+------+--------------------+--------+
+| empNo | fName  | lName   | address    | DOB        | sex  | position           | deptNo |
++-------+--------+---------+------------+------------+------+--------------------+--------+
+| E1    | Ama    | Mensah  | Accra      | 1990-04-12 | F    | Manager            | D1     |
+| E10   | Efua   | Sarpong | Koforidua  | 1993-05-22 | F    | Manager            | D10    |
+| E2    | Kojo   | Asare   | Kumasi     | 1988-07-20 | M    | Manager            | D2     |
+| E3    | Esi    | Boateng | Tema       | 1995-01-15 | F    | Manager            | D3     |
+| E4    | Yaw    | Owusu   | Cape Coast | 1992-11-03 | M    | Team Leader        | D4     |
+| E5    | Akosua | Addo    | Accra      | 1996-09-25 | F    | Analyst            | D5     |
+| E6    | Kwame  | Appiah  | Tamale     | 1991-02-18 | M    | Software Developer | D6     |
+| E7    | Nana   | Darko   | Takoradi   | 1994-06-30 | M    | Team Leader        | D7     |
+| E8    | Abena  | Osei    | Ho         | 1997-12-10 | F    | Software Developer | D8     |
+| E9    | Kofi   | Annan   | Sunyani    | 1989-03-08 | M    | Analyst            | D9     |
++-------+--------+---------+------------+------------+------+--------------------+--------+
+10 rows in set (0.002 sec)
+
+MariaDB [ProjectsPractice]> select * from project;
++--------+-----------------------------+--------+
+| projNo | projName                    | deptNo |
++--------+-----------------------------+--------+
+| P1     | Student Portal System       | D1     |
+| P10    | Helpdesk Ticketing System   | D10    |
+| P2     | Sales Data Dashboard        | D2     |
+| P3     | Firewall Upgrade            | D3     |
+| P4     | AI Chatbot                  | D4     |
+| P5     | Cloud Migration             | D5     |
+| P6     | Inventory Management System | D6     |
+| P7     | Research Database           | D7     |
+| P8     | Network Monitoring Tool     | D8     |
+| P9     | Testing Automation Suite    | D9     |
++--------+-----------------------------+--------+
+10 rows in set (0.001 sec)
+
+MariaDB [ProjectsPractice]> select * from WorksOn;
++-------+--------+------------+-------------+
+| empNo | projNo | dateWorked | hoursWorked |
++-------+--------+------------+-------------+
+| E1    | P1     | 2026-06-01 |           8 |
+| E10   | P10    | 2026-06-05 |           8 |
+| E2    | P2     | 2026-06-01 |           6 |
+| E3    | P3     | 2026-06-02 |           7 |
+| E4    | P4     | 2026-06-02 |           5 |
+| E5    | P5     | 2026-06-03 |           8 |
+| E6    | P6     | 2026-06-03 |           4 |
+| E7    | P7     | 2026-06-04 |           6 |
+| E8    | P8     | 2026-06-04 |           7 |
+| E9    | P9     | 2026-06-05 |           5 |
++-------+--------+------------+-------------+
+10 rows in set (0.001 sec)
+
+7.26
+
+MariaDB [ProjectsPractice]> create view FemaleManagerProjects AS select p.projNo, p.projName,d.deptName, e.empNo as managerNo, e.fName AS managerFirstName, e.lName as managerLastName from project as p join department as d on p.deptNo = d.deptNo join Employee as e on d.mgrEmpNo = e.empNo where e.sex = 'F' AND e.position = 'Manager' order by p.projNo;
+Query OK, 0 rows affected (0.020 sec)
+
+MariaDB [ProjectsPractice]> select * from FemaleManagerProjects;
++--------+--------------------------+--------------------------+-----------+------------------+-----------------+
+| projNo | projName                 | deptName                 | managerNo | managerFirstName | managerLastName |
++--------+--------------------------+--------------------------+-----------+------------------+-----------------+
+| P1     | Student Portal System    | Software Engineering     | E1        | Ama              | Mensah          |
+| P3     | Firewall Upgrade         | Cybersecurity            | E3        | Esi              | Boateng         |
+| P4     | AI Chatbot               | Artificial Intelligence  | E10       | Efua             | Sarpong         |
+| P5     | Cloud Migration          | Cloud Computing          | E1        | Ama              | Mensah          |
+| P7     | Research Database        | Research and Development | E3        | Esi              | Boateng         |
+| P8     | Network Monitoring Tool  | Network Systems          | E10       | Efua             | Sarpong         |
+| P9     | Testing Automation Suite | Quality Assurance        | E1        | Ama              | Mensah          |
++--------+--------------------------+--------------------------+-----------+------------------+-----------------+
+7 rows in set (0.010 sec)
+
+7.27
+
+MariaDB [ProjectsPractice]> create view EmpProject(empNo, projNo, totalHours) AS select w.empNo, w.projNo, SUM(w.hoursWorked) from Employee as e  join WorksOn AS w ON e.empNo = w.empNo join Project as p on p.projNo = w.projNo group by w.empNo, w.projNO;
+Query OK, 0 rows affected (0.012 sec)
+
+a)
+MariaDB [ProjectsPractice]> select * from EmpProject;
++-------+--------+------------+
+| empNo | projNo | totalHours |
++-------+--------+------------+
+| E1    | P1     |          8 |
+| E10   | P10    |          8 |
+| E2    | P2     |          6 |
+| E3    | P3     |          7 |
+| E4    | P4     |          5 |
+| E5    | P5     |          8 |
+| E6    | P6     |          4 |
+| E7    | P7     |          6 |
+| E8    | P8     |          7 |
+| E9    | P9     |          5 |
++-------+--------+------------+
+10 rows in set (0.006 sec)
+
+b)
+MariaDB [ProjectsPractice]> select projNo from EmpProject where projNo = 'P1';
++--------+
+| projNo |
++--------+
+| P1     |
++--------+
+1 row in set (0.013 sec)
+
+c)
+MariaDB [ProjectsPractice]> select count(projNo) from EmpProject where empNo = 'E1';
++---------------+
+| count(projNo) |
++---------------+
+|             1 |
++---------------+
+1 row in set (0.001 sec)
+
+d)
+MariaDB [ProjectsPractice]> select empNo, totalHours from EmpProject group by empNo;
++-------+------------+
+| empNo | totalHours |
++-------+------------+
+| E1    |          8 |
+| E10   |          8 |
+| E2    |          6 |
+| E3    |          7 |
+| E4    |          5 |
+| E5    |          8 |
+| E6    |          4 |
+| E7    |          6 |
+| E8    |          7 |
+| E9    |          5 |
++-------+------------+
+10 rows in set (0.013 sec)
+
+
